@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVX — Expression of Intent | UAE Expansion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================================
+       Reset & Base
+       ======================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: rgba(255, 165, 0, 0.3);
+      color: #fff;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #000;
+      color: #e5e5e5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ========================================
+       Background Image + Overlay
+       ======================================== */
+    .bg-image {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop')
+        center center / cover no-repeat;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: rgba(0, 0, 0, 0.72);
+    }
+
+    /* ========================================
+       Corner Decorations
+       ======================================== */
+    .corner {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      z-index: 10;
+    }
+    .corner--tl { top: 24px; left: 24px; border-left: 1px solid rgba(255,255,255,0.2); border-top: 1px solid rgba(255,255,255,0.2); }
+    .corner--tr { top: 24px; right: 24px; border-right: 1px solid rgba(255,255,255,0.2); border-top: 1px solid rgba(255,255,255,0.2); }
+    .corner--bl { bottom: 24px; left: 24px; border-left: 1px solid rgba(255,255,255,0.2); border-bottom: 1px solid rgba(255,255,255,0.2); }
+    .corner--br { bottom: 24px; right: 24px; border-right: 1px solid rgba(255,255,255,0.2); border-bottom: 1px solid rgba(255,255,255,0.2); }
+
+    /* ========================================
+       Page Container
+       ======================================== */
+    .page {
+      position: relative;
+      z-index: 5;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 80px 40px 60px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ========================================
+       Header / Logo
+       ======================================== */
+    .logo {
+      font-weight: 700;
+      font-size: 64px;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .logo-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 64px;
+    }
+
+    .logo-tagline .rule {
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: #4b5563;
+    }
+
+    /* ========================================
+       Document Title
+       ======================================== */
+    .doc-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+
+    .doc-title {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .doc-subtitle {
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      color: #9ca3af;
+      margin-bottom: 40px;
+    }
+
+    /* ========================================
+       Accent Rule
+       ======================================== */
+    .accent-rule {
+      width: 60px;
+      height: 1px;
+      background: rgba(255, 165, 0, 0.5);
+      margin-bottom: 40px;
+    }
+
+    .divider-rule {
+      width: 100%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 40px 0;
+    }
+
+    /* ========================================
+       Body Text
+       ======================================== */
+    .body-text {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.85;
+      color: #d1d5db;
+      letter-spacing: 0.01em;
+    }
+
+    .body-text + .body-text {
+      margin-top: 28px;
+    }
+
+    .body-text strong {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .body-text em {
+      font-style: normal;
+      color: rgba(255, 165, 0, 0.85);
+    }
+
+    /* ========================================
+       Footer
+       ======================================== */
+    .footer {
+      margin-top: auto;
+      padding-top: 48px;
+    }
+
+    .footer-firm {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .footer-location {
+      font-size: 12px;
+      color: #6b7280;
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
+    }
+
+    .footer-date {
+      font-size: 12px;
+      color: #6b7280;
+      letter-spacing: 0.02em;
+      margin-bottom: 32px;
+    }
+
+    .confidential {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #4b5563;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 6px 16px;
+      border-radius: 2px;
+    }
+
+    /* ========================================
+       Responsive
+       ======================================== */
+    @media (max-width: 640px) {
+      .page {
+        padding: 60px 24px 40px;
+      }
+      .logo {
+        font-size: 48px;
+      }
+      .doc-title {
+        font-size: 24px;
+      }
+      .doc-subtitle {
+        font-size: 16px;
+      }
+      .body-text {
+        font-size: 14px;
+        line-height: 1.8;
+      }
+      .corner { display: none; }
+    }
+
+    /* ========================================
+       Print Styles
+       ======================================== */
+    @media print {
+      body {
+        background: #fff;
+        color: #1a1a1a;
+      }
+
+      .bg-image,
+      .bg-overlay,
+      .corner {
+        display: none !important;
+      }
+
+      .page {
+        max-width: 100%;
+        padding: 40px 60px;
+        min-height: auto;
+      }
+
+      .logo {
+        color: #000;
+        font-size: 48px;
+      }
+
+      .logo-tagline {
+        color: #666;
+      }
+
+      .logo-tagline .rule {
+        background: #ccc;
+      }
+
+      .doc-label {
+        color: #888;
+      }
+
+      .doc-title {
+        color: #000;
+        font-size: 28px;
+      }
+
+      .doc-subtitle {
+        color: #555;
+      }
+
+      .accent-rule {
+        background: rgba(255, 165, 0, 0.7);
+      }
+
+      .divider-rule {
+        background: #ddd;
+      }
+
+      .body-text {
+        color: #333;
+        font-size: 13px;
+        line-height: 1.75;
+      }
+
+      .body-text strong {
+        color: #000;
+      }
+
+      .body-text em {
+        color: #b45309;
+      }
+
+      .footer-firm {
+        color: #000;
+      }
+
+      .footer-location,
+      .footer-date {
+        color: #666;
+      }
+
+      .confidential {
+        color: #888;
+        border-color: #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- Corner Decorations -->
+  <div class="corner corner--tl"></div>
+  <div class="corner corner--tr"></div>
+  <div class="corner corner--bl"></div>
+  <div class="corner corner--br"></div>
+
+  <!-- Document -->
+  <div class="page">
+
+    <!-- Logo -->
+    <div class="logo">nvx.</div>
+    <div class="logo-tagline">
+      <span class="rule"></span>
+      Capital
+      <span class="rule"></span>
+    </div>
+
+    <!-- Title Block -->
+    <div class="doc-label">Expression of Intent</div>
+    <div class="doc-title">Expansion of Operations<br>into the UAE Region</div>
+    <div class="doc-subtitle">A private overview prepared for prospective regional partners.</div>
+
+    <!-- Accent Rule -->
+    <div class="accent-rule"></div>
+
+    <!-- Body Content -->
+    <p class="body-text">
+      <strong>NVX</strong> (formerly NEPA Ventures) is a private, U.S.-based multi-generational family office
+      with a portfolio spanning commercial real estate, large-scale distribution, and, most recently,
+      venture capital. Operating primarily across the Northeast and Midwest, with investments extending
+      into the Southern United States, NVX has built a track record of over <em>$650 million in transactions</em>.
+      This includes the development of operating companies such as Reliance Fuel, Fuel On PA, and
+      Fuel On Wisconsin, alongside a commercial real estate portfolio of 100+ properties bought and sold,
+      including holdings under NEPA Airport Road Properties. The office currently manages
+      <em>46 active investments across 12 states</em>, focusing on core, core-plus, and value-add commercial
+      real estate, supported by longstanding banking relationships with PNC and First National Bank
+      of Pennsylvania.
+    </p>
+
+    <p class="body-text">
+      As NVX enters its next chapter, the office is exploring the <strong>United Arab Emirates</strong> as the home for
+      its first international expansion, drawn by the region's strong investment thesis, its vision for
+      economic diversification, and its thriving founder ecosystem. NVX sees a natural opportunity to
+      deploy capital into both commercial real estate and venture&#8209;stage companies in the region, backing
+      globally ambitious entrepreneurs building from the Gulf. NVX welcomes partnership with the UAE
+      and adjoining government bodies and enterprises across its venture arm and commercial real estate development.
+    </p>
+
+    <p class="body-text">
+      <strong>Ahyaan</strong>, representing the next generation of the family, has been charged with building NVX's
+      venture investing arm and leading the firm's transformation: from a private, domestic family office
+      into a publicly facing, multinational investment platform. The UAE expansion marks the first step
+      in that evolution.
+    </p>
+
+    <!-- Divider -->
+    <div class="divider-rule"></div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-firm">NVX Capital</div>
+      <div class="footer-location">Northeast Pennsylvania, United States</div>
+      <div class="footer-date">February 2026</div>
+      <div class="confidential">Confidential</div>
+    </div>
+
+  </div>
+
+</body>
+</html>

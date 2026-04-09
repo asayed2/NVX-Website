@@ -71,6 +71,7 @@ const config: Config = {
       },
       fontFamily: {
         'space-grotesk': ['var(--font-space-grotesk)', 'sans-serif'],
+        'inter': ['var(--font-inter)', 'sans-serif'],
       },
       keyframes: {
         'accordion-down': {

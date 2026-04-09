@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVX — Ahyaan Sayed | Principal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================================
+       Reset & Base
+       ======================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: rgba(255, 165, 0, 0.3);
+      color: #fff;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #000;
+      color: #e5e5e5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ========================================
+       Background Image + Overlay
+       ======================================== */
+    .bg-image {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop')
+        center center / cover no-repeat;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: rgba(0, 0, 0, 0.76);
+    }
+
+    /* ========================================
+       Corner Decorations
+       ======================================== */
+    .corner {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      z-index: 10;
+    }
+    .corner--tl { top: 24px; left: 24px; border-left: 1px solid rgba(255,255,255,0.2); border-top: 1px solid rgba(255,255,255,0.2); }
+    .corner--tr { top: 24px; right: 24px; border-right: 1px solid rgba(255,255,255,0.2); border-top: 1px solid rgba(255,255,255,0.2); }
+    .corner--bl { bottom: 24px; left: 24px; border-left: 1px solid rgba(255,255,255,0.2); border-bottom: 1px solid rgba(255,255,255,0.2); }
+    .corner--br { bottom: 24px; right: 24px; border-right: 1px solid rgba(255,255,255,0.2); border-bottom: 1px solid rgba(255,255,255,0.2); }
+
+    /* ========================================
+       Page Container
+       ======================================== */
+    .page {
+      position: relative;
+      z-index: 5;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 72px 40px 60px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ========================================
+       Top Header (Logo left, Profile right)
+       ======================================== */
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 48px;
+    }
+
+    .logo-block {}
+
+    .logo {
+      font-weight: 700;
+      font-size: 64px;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .logo-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .logo-tagline .rule {
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: #4b5563;
+    }
+
+    /* ========================================
+       Profile Card (top-right)
+       ======================================== */
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .profile-info {
+      text-align: right;
+    }
+
+    .profile-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+
+    .profile-name {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .profile-title {
+      font-size: 12px;
+      font-weight: 400;
+      color: #9ca3af;
+      margin-bottom: 2px;
+    }
+
+    .profile-location {
+      font-size: 11px;
+      color: #6b7280;
+      letter-spacing: 0.01em;
+    }
+
+    .headshot {
+      width: 88px;
+      height: 88px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    /* ========================================
+       Accent Rule
+       ======================================== */
+    .accent-rule {
+      width: 60px;
+      height: 1px;
+      background: rgba(255, 165, 0, 0.5);
+      margin-bottom: 36px;
+    }
+
+    .divider-rule {
+      width: 100%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 36px 0;
+    }
+
+    /* ========================================
+       Section Labels
+       ======================================== */
+    .section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 165, 0, 0.6);
+      margin-bottom: 16px;
+    }
+
+    /* ========================================
+       Body Text
+       ======================================== */
+    .body-text {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.85;
+      color: #d1d5db;
+      letter-spacing: 0.01em;
+    }
+
+    .body-text + .body-text {
+      margin-top: 24px;
+    }
+
+    .body-text strong {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .body-text em {
+      font-style: normal;
+      color: rgba(255, 165, 0, 0.85);
+    }
+
+    /* ========================================
+       Footer
+       ======================================== */
+    .footer {
+      margin-top: auto;
+      padding-top: 40px;
+    }
+
+    .footer-firm {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .footer-location {
+      font-size: 12px;
+      color: #6b7280;
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
+    }
+
+    .footer-date {
+      font-size: 12px;
+      color: #6b7280;
+      letter-spacing: 0.02em;
+      margin-bottom: 28px;
+    }
+
+    .confidential {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #4b5563;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 6px 16px;
+      border-radius: 2px;
+    }
+
+    /* ========================================
+       Responsive
+       ======================================== */
+    @media (max-width: 640px) {
+      .page {
+        padding: 60px 24px 40px;
+      }
+      .logo {
+        font-size: 48px;
+      }
+      .top-header {
+        flex-direction: column;
+        gap: 24px;
+      }
+      .profile-card {
+        flex-direction: row-reverse;
+      }
+      .profile-info {
+        text-align: left;
+      }
+      .headshot {
+        width: 72px;
+        height: 72px;
+      }
+      .body-text {
+        font-size: 14px;
+        line-height: 1.8;
+      }
+      .corner { display: none; }
+    }
+
+    /* ========================================
+       Print Styles
+       ======================================== */
+    @media print {
+      body {
+        background: #fff;
+        color: #1a1a1a;
+      }
+
+      .bg-image,
+      .bg-overlay,
+      .corner {
+        display: none !important;
+      }
+
+      .page {
+        max-width: 100%;
+        padding: 40px 60px;
+        min-height: auto;
+      }
+
+      .logo {
+        color: #000;
+        font-size: 48px;
+      }
+
+      .logo-tagline {
+        color: #666;
+      }
+
+      .logo-tagline .rule {
+        background: #ccc;
+      }
+
+      .headshot {
+        border-color: #ddd;
+      }
+
+      .profile-label,
+      .section-label {
+        color: #888;
+      }
+
+      .profile-name {
+        color: #000;
+      }
+
+      .profile-title {
+        color: #555;
+      }
+
+      .profile-location {
+        color: #777;
+      }
+
+      .accent-rule {
+        background: rgba(255, 165, 0, 0.7);
+      }
+
+      .divider-rule {
+        background: #ddd;
+      }
+
+      .body-text {
+        color: #333;
+        font-size: 12.5px;
+        line-height: 1.75;
+      }
+
+      .body-text strong {
+        color: #000;
+      }
+
+      .body-text em {
+        color: #b45309;
+      }
+
+      .footer-firm {
+        color: #000;
+      }
+
+      .footer-location,
+      .footer-date {
+        color: #666;
+      }
+
+      .confidential {
+        color: #888;
+        border-color: #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- Corner Decorations -->
+  <div class="corner corner--tl"></div>
+  <div class="corner corner--tr"></div>
+  <div class="corner corner--bl"></div>
+  <div class="corner corner--br"></div>
+
+  <!-- Document -->
+  <div class="page">
+
+    <!-- Top Header: Logo left, Profile right -->
+    <div class="top-header">
+      <div class="logo-block">
+        <div class="logo">nvx.</div>
+        <div class="logo-tagline">
+          <span class="rule"></span>
+          Capital
+          <span class="rule"></span>
+        </div>
+      </div>
+      <div class="profile-card">
+        <div class="profile-info">
+          <div class="profile-label">Principal</div>
+          <div class="profile-name">Ahyaan Sayed</div>
+          <div class="profile-title">Next-Generation Principal</div>
+          <div class="profile-location">Northeast Pennsylvania</div>
+        </div>
+        <img src="ahyaan-headshot.png" alt="Ahyaan Sayed" class="headshot" />
+      </div>
+    </div>
+
+    <!-- Accent Rule -->
+    <div class="accent-rule"></div>
+
+    <!-- NVX & CRE Background -->
+    <div class="section-label">Background</div>
+    <p class="body-text">
+      <strong>Ahyaan</strong> is the next-generation principal of <strong>NVX</strong> (formerly NEPA Ventures).
+      He built the firm's commercial real estate arm, where he restructured the due diligence process
+      and investment strategy to optimize for risk-adjusted returns across the portfolio. He has since
+      transitioned to lead two new mandates for the family: the creation of NVX's venture capital arm,
+      where he leads deal sourcing, thesis development, and portfolio construction, and the firm's
+      transformation from a private, domestic family office into a publicly facing, multinational
+      investment platform. Both mandates are active and underway, with the UAE expansion serving as
+      the first international initiative under his leadership.
+    </p>
+
+    <div class="divider-rule"></div>
+
+    <!-- ETO -->
+    <div class="section-label">Venture &mdash; Entropy To Order</div>
+    <p class="body-text">
+      The first initiative under NVX's venture arm is one of Ahyaan's own: <strong>Entropy To Order (ETO)</strong>,
+      a decentralized finance protocol that enables permissionless, tokenized exposure to real-world assets.
+      The core thesis: <em>anyone, anywhere, at any time should be able to trade anything directly from a
+      crypto wallet</em>, with no brokerage, no custody, and no geographic restriction. ETO's infrastructure
+      is built around the <strong>Dynamic Reflective Index (DRI)</strong>, a system that creates ERC-20 tokens pegged
+      to real-world asset indices. The protocol operates on its own Avalanche subnet, uses USDC as its
+      base collateral, and maintains pricing integrity through multi-oracle aggregation from Pyth,
+      Chainlink, and RedStone. Strategic partnerships include <em>Ava Labs</em>, <em>LayerZero</em>, and the
+      <em>Circle Alliance Program</em>.
+    </p>
+
+    <div class="divider-rule"></div>
+
+    <!-- The Foundry -->
+    <div class="section-label">Community &mdash; The Foundry</div>
+    <p class="body-text">
+      Ahyaan is also co-founder of <strong>The Foundry</strong>, a Philadelphia-based entrepreneurial ecosystem
+      building startup infrastructure on the East Coast. The Foundry operates the city's first hacker house
+      and produces large-scale community events, creating a physical home for builders in a region
+      historically underserved by the venture ecosystem. He currently studies venture funding,
+      institutional investment strategy, and manager due diligence.
+    </p>
+
+    <div class="divider-rule"></div>
+
+    <!-- UAE Expansion -->
+    <div class="section-label">International Expansion</div>
+    <p class="body-text">
+      At 19, Ahyaan is among the youngest principals leading a family office expansion into international
+      markets. As NVX enters its next chapter, the office is exploring the <strong>United Arab Emirates</strong>
+      as the home for its first international expansion, drawn by the region's strong investment thesis,
+      its vision for economic diversification, and its thriving founder ecosystem. NVX sees a natural
+      opportunity to deploy capital into both commercial real estate and venture&#8209;stage companies in the
+      region, backing globally ambitious entrepreneurs building from the Gulf. NVX welcomes partnership
+      with the UAE and adjoining government bodies and enterprises across its venture arm and commercial
+      real estate development.
+    </p>
+
+    <!-- Divider -->
+    <div class="divider-rule"></div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-firm">NVX Capital</div>
+      <div class="footer-location">Northeast Pennsylvania, United States</div>
+      <div class="footer-date">February 2026</div>
+      <div class="confidential">Confidential</div>
+    </div>
+
+  </div>
+
+</body>
+</html>
